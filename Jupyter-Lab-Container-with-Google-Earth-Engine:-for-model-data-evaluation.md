@@ -5,22 +5,22 @@ We have two JupyterLab containers we have setup: "elmlab_3.3.2" is the primary o
 * In the terminal window type or copy and paste the command below into the terminal and hit enter
 
 ```
-docker pull fasstsimulation/fasst_simulation_tools:elmlab_gee_3.3.2
+docker pull yuanfornl/ngeeA_elm_simulation_tools:elmlab_gee_3.3.2
 ```
 
 ### Using the GEE notebook to explore model-data comparisons and benchmarking
 
 ```
-docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output fasstsimulation/fasst_simulation_tools:elmlab_gee_3.3.2
+docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output yuanfornl/ngeeA_elm_simulation_tools:elmlab_gee_3.3.2
 ```
 
 Or you may want to also include the "elmwork" directory, e.g. 
 ```
-docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/work fasstsimulation/fasst_simulation_tools:elmlab_gee_3.3.2
+docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output -v elmwork:/work yuanfornl/ngeeA_elm_simulation_tools:elmlab_gee_3.3.2
 ```
 
 
 <br>
 <br>
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)

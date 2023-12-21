@@ -8,7 +8,7 @@ Note that the terminal window will spit back an address for this new folder that
 
 * Download the data to this location by typing the following code BUT you will need to modify the folder location to match the address on you computer where the folder elmdata lives that showed up when you ran the above command (Ie, remove and replace C:/Users/vsi/scratch/) <br>
 ```
-docker run -t -i --hostname=docker --user modeluser -v C:/Users/vsi/scratch/elmdata:/inputdata fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /scripts/download_elm_singlesite_forcing_data.sh
+docker run -t -i --hostname=docker --user modeluser -v C:/Users/vsi/scratch/elmdata:/inputdata yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /scripts/download_elm_singlesite_forcing_data.sh
 ``` 
 
 * If this is working you will see lot of lines of code ending in .nc flash by <br>
@@ -25,9 +25,9 @@ docker run -t -i --hostname=docker --user modeluser -v C:/Users/vsi/scratch/elmd
 
 3. Once you have your new host directory and its mapped in Docker, you can use this location to store ELM simulation output. You can do this within the standard Docker call for starting a simulation.  For example, to store in "/Users/sserbin/scratch/elmoutput" you can copy and past this text into an open terminal:
 ```
-docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v /Users/sserbin/scratch/elmoutput:/output fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /scripts/OLMT_docker_example.sh --site_name=beo --ad_spinup_years=20 --final_spinup_years=30 --transient_years=5
+docker run -t -i --hostname=docker --user modeluser -v elmdata:/inputdata -v /Users/sserbin/scratch/elmoutput:/output yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /scripts/OLMT_docker_example.sh --site_name=beo --ad_spinup_years=20 --final_spinup_years=30 --transient_years=5
 ```
 Note: The default `elmoutput:/output` has been replaced with `/Users/sserbin/scratch/elmoutput:/output` Also note that Docker requires full paths to output locations, e.g. `/Users/sserbin/scratch/elmoutput:/output` and not `~/scratch/elmoutput:/output`
 
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)

@@ -1,7 +1,7 @@
 ## NGEE-Arctic: AK-K64G simulation example 2
 This example 2 runs a single-point, extracted from half-degree Global data, ELM v2 simulation, within which NGEE Kougarok Mile 64 study site located. 
 
-(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok```
+(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok```
 
 (2) It will copy 4 default ELM point input files, namely `domain.nc`, `surfdata.nc`, `surfdata.pftdyn.nc`, and `clm_parameters.nc`, to a temporary work directory for purpose of user modification.
 
@@ -15,7 +15,7 @@ This example 2 runs a single-point, extracted from half-degree Global data, ELM 
 
 ### I. Quick Start Example 2
 
-**NOTE** IF NOT YET but you'd like to try a NGEE-Arctic site other than Kougarok (code name: AK-64G), please do a full run of example using ` --site_name=beo`, or ` --site_name=teller`, or `--site_name=council`, as in [regular full run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site)
+**NOTE** IF NOT YET but you'd like to try a NGEE-Arctic site other than Kougarok (code name: AK-64G), please do a full run of example using ` --site_name=beo`, or ` --site_name=teller`, or `--site_name=council`, as in [regular full run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site)
 
 
 **Step 1. Create docker volume named "elmwork"** <br>
@@ -44,7 +44,7 @@ If you started Docker Desktop APP, it may be done like shown in following, by cl
 
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1
+docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1
 ```
 
 <br>
@@ -55,7 +55,7 @@ docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v el
 
 (2) `--init_ncfile=*` or `-finit=*` : for user-provided restart initial file, including full path. By default is `/tools/OLMT/examples/site_fullrun_docker_tr_demo_ini.nc`, which is provided for `AK-K64G` transient run as an example. 
 
-If you've already done [regular run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok```, you can set this option, like `-finit=/output/cime_run_dirs/OLMT_AK-K64G_ICB1850CNPRDCTCBC/run/OLMT_AK-64G_ICB1850CNPRDCTCBC.elm.h0.0601-01-01-00000.nc`
+If you've already done [regular run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok```, you can set this option, like `-finit=/output/cime_run_dirs/OLMT_AK-K64G_ICB1850CNPRDCTCBC/run/OLMT_AK-64G_ICB1850CNPRDCTCBC.elm.h0.0601-01-01-00000.nc`
 
 (3) `--site_name=*` or `-sn=*` : for user-provided NGEE Arctic site name, one of `kougarok` (default), `council`, `teller`, or `beo`. Other than default (kougarok), it must be used together with option (2), for an example, like `-finit=/output/cime_run_dirs/OLMT_AK-BEOG_ICB1850CNPRDCTCBC/run/OLMT_AK-BEOG_ICB1850CNPRDCTCBC.elm.h0.0601-01-01-00000.nc`, with `--site_name=beo` for NGEE-Arctic site `Utqiagvik` (beo stands for Barrow Ecological Observatory, a long-term ecological study sites outside Utqiagvik, AK).
 
@@ -69,17 +69,17 @@ If you've already done [regular run of a site](https://github.com/FASSt-simulati
        
 (1) assuming you've already installed Docker and its Desktop App.
 
-(2) assuming you've already had 'fasstsimulations/fasst_simulation_tools' docker pulled as shown [here](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Analyzing-ELM-Output-in-Jupyter-Lab-(AK-K64G-Example)#step-1-download-docker-image-of-fasst_simulation_tools). 
+(2) assuming you've already had 'yuanfornl/ngeeA_elm_simulation_tools' docker pulled as shown [here](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Analyzing-ELM-Output-in-Jupyter-Lab-(AK-K64G-Example)#step-1-download-docker-image-of-fasst_simulation_tools). 
 
-And better (but not necessary) to have practiced with [example here](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Analyzing-ELM-Output-in-Jupyter-Lab#running-jupyter-lab-and-analyzing-elm-output).
+And better (but not necessary) to have practiced with [example here](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Analyzing-ELM-Output-in-Jupyter-Lab#running-jupyter-lab-and-analyzing-elm-output).
 
 <br>
 
-**STEP 1. Launch/run docker 'fasst_simuation_tools'.** <br>
+**STEP 1. Launch/run docker 'yuanfornl/ngeeA_elm_simulation_tools'.** <br>
 
 ***In a NEW Terminal***, type the following command (OR, when you moving mouse pointer over the following, a 'copy' ibutton will show up and click it to copy, and then Paste it into Terminal):
 ```
-docker run -t -i  -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output/ -v elmwork:/home/jovyan/work/ -p 8888:8888 fasstsimulation/fasst_simulation_tools:elmlab_3.3.2
+docker run -t -i  -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output/ -v elmwork:/home/jovyan/work/ -p 8888:8888 yuanfornl/ngeeA_elm_simulation_tools:elmlab_3.3.2
 ```
 
 <br>
@@ -101,7 +101,7 @@ docker run -t -i  -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/ou
 
 OR, ***FROM Docker Desktop APP***, 
 
-- navigate to LEFT 'Containers', right-click the right column of 'ACTIONS' 3 vertical dots, of IMAGE 'fasstsimulation/fasst_simulation_tools' with STATUS 'Running'. It will show a few actions, like
+- navigate to LEFT 'Containers', right-click the right column of 'ACTIONS' 3 vertical dots, of IMAGE 'yuanfornl/ngeeA_elm_simulation_tools' with STATUS 'Running'. It will show a few actions, like
 
 <img width="1166" alt="Screen Shot 2022-09-22 at 1 22 14 PM" src="https://user-images.githubusercontent.com/1952960/191813385-bc9199eb-678e-4b87-82da-e1f618eff082.png">
 
@@ -209,4 +209,4 @@ Until end of script, it will plot like following,
 <br>
 
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)

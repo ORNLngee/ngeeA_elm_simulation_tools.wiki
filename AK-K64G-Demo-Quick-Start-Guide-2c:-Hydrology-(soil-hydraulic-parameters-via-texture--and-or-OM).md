@@ -2,7 +2,7 @@
 
 This example 2C runs a single-point, extracted from half-degree Global data, ELM v2 simulation, within which NGEE Kougarok Mile 64 study site located, Using user-provided soil physical properties, `PCT_SAND`, `PCT_CLAY`, `ORGANIC`,  to allow ELM derive its soil hydraulic (and thermal) parameters, namely `Clapp-Hornberger` constants. 
 
-(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
+(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
 
 (2) It will modify `surfdata.nc`, land surface properties for ELM to read, in a temporary work directory.
 
@@ -16,7 +16,7 @@ REPEAT (2)-(4), for purpose to obtain a reasonbly well soil moisture simulation 
 ### I. Parametering ELM Demo Example C
 
 
-**NOTE that** this demo is using methods same as [Leaf parameter SLA modification](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2a:-Modifying-the-vegetation-parameter-Specific-Leaf-Area#ngee-arctic-ak-k64g-simulation-example-2---parameterization), BUT here land surface properties of SOIL are modified.
+**NOTE that** this demo is using methods same as [Leaf parameter SLA modification](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2a:-Modifying-the-vegetation-parameter-Specific-Leaf-Area#ngee-arctic-ak-k64g-simulation-example-2---parameterization), BUT here land surface properties of SOIL are modified.
 
 **STEP 1. Prior to modification**, inspect previously simulated soil moisture simulation in Jupyter Notebook, such as following:
 
@@ -144,7 +144,7 @@ To, `129.9990416468083`, a value nearly representing peat (130 kg m-3 at maximum
 - In Terminal for running ELM docker container, Type the following command, OR, copy/paste it, and hit enter/return. NOTE the command line is appended one more option ` --case_prefix=MySoilOM` so that this demo won't erase any previous same-site simulations.
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySoilOM
+docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySoilOM
 ```
 
 <br>
@@ -222,4 +222,4 @@ THEN, it will plot like following: <br>
 <br>
 <br>
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)

@@ -2,7 +2,7 @@
 
 This example 2B runs a single-point, extracted from half-degree Global data, ELM v2 simulation, within which NGEE Kougarok Mile 64 study site located, Using user-modified plant physiological parameter, `slatop`, Specific Leaf Area (SLA) at top canopy (unit: m2/gC).
 
-(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
+(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
 
 (2) It will modify `clm_params.nc`, and Customize ELM outputs in `user_nl_elm`, in a temporary work directory.
 
@@ -15,7 +15,7 @@ This example 2B runs a single-point, extracted from half-degree Global data, ELM
 ### I. Parametering ELM Demo Example A
 
 
-**NOTE**, assuming that you've already done with [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run).
+**NOTE**, assuming that you've already done with [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run).
 
 AND, you should have TWO (2) containers, one for running ELM model (but stopped), another for visualizing outputs in jupyter notebook which is active in your internet brower. Your laptop layout should be in some ways like following:
 
@@ -48,7 +48,7 @@ AND, you should have TWO (2) containers, one for running ELM model (but stopped)
 <img width="1153" alt="Screen Shot 2022-09-05 at 4 25 25 PM" src="https://user-images.githubusercontent.com/1952960/188509912-8cf5506a-da5f-4b80-b47b-754202ae08cf.png">
 
 
-***NOTE*** that, in this Demo, we will aslo show how to customize `user_nl_elm`, for output variable `LEAFN`, leaf biomass N, which originally not meant to output in [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run).
+***NOTE*** that, in this Demo, we will aslo show how to customize `user_nl_elm`, for output variable `LEAFN`, leaf biomass N, which originally not meant to output in [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run).
 
 - Scrolling down the file `clm_params.txt` to `Line 170-172` (shown in shaded), where are the header information of parameter `slatop`. <br>
 
@@ -104,10 +104,10 @@ AND, you should have TWO (2) containers, one for running ELM model (but stopped)
 
 **STEP 3. Re-Run the model of ***`1 year transient simulation`*** using OLMT** <br>
 
-- In the Terminal for running ELM docker container, Type the following command, OR, copy/paste it. NOTE the command line is appended one more option ` --case_prefix=MySLA` so that this demo won't erase [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run):
+- In the Terminal for running ELM docker container, Type the following command, OR, copy/paste it. NOTE the command line is appended one more option ` --case_prefix=MySLA` so that this demo won't erase [AK-K64G Demo Quick Start Guide 2. one year simulation of transient run](https://github.com/FASSt-siORNLngee/ngeeA_elm_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2:-one-year-simulation-of-transient-run):
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySLA
+docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_nyears.sh --transient_years=1 --case_prefix=MySLA
 ```
 
 <br>
@@ -176,4 +176,4 @@ FOR `LEAFC`, we can do similarly to show as following: <br>
 <br>
 <br>
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)

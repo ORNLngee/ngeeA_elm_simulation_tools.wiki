@@ -2,7 +2,7 @@
 
 This example 2B runs a single-point, extracted from half-degree Global data, ELM v2 simulation, within which NGEE Kougarok Mile 64 study site located, Using user-tuned parameter, `flnr`, Fraction of Leaf Nitrogen in Rubisco, to adjust specific PFT's photosynthesis parameter Vcmax, namely VCMAX25TOP (top canopy Vcmax at 25 degree C ) in ELM.
 
-(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
+(1) It will start from an initial restart file from after-final-spinup in [regular run of a site](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/Running-ELM-for-NGEE-Arctic-Field-Sites-using-OLMT#option-2-regular-run-2-hours-per-site), but with option ``` --site_name=kougarok``` 
 
 (2) It will modify 'clm_params.nc', parameter file for ELM to read, in a temporary work directory.
 
@@ -20,7 +20,7 @@ REPEAT (2)-(4), for purpose to obtain a reasonbly well GPP simulation for site, 
 
 <br>
 
-**NOTE that** this demo is very similar to [Leaf parameter SLA modification](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2a:-Modifying-the-vegetation-parameter-Specific-Leaf-Area#ngee-arctic-ak-k64g-simulation-example-2---parameterization)
+**NOTE that** this demo is very similar to [Leaf parameter SLA modification](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki/AK-K64G-Demo-Quick-Start-Guide-2a:-Modifying-the-vegetation-parameter-Specific-Leaf-Area#ngee-arctic-ak-k64g-simulation-example-2---parameterization)
 
 
 ### I. Parametering ELM Demo Example B
@@ -79,7 +79,7 @@ OR, if `clm_params.txt` has already been opened, click the upper windows' tab:
 - In Terminal for running ELM docker container, Type the following command, OR, copy/paste it. NOTE the command line is appended one more option ` --case_prefix=MyFlnr` so that this demo won't erase any previous same-site simulations.
 
 ```
-docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ fasstsimulation/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_oneyear.sh --transient_years=1 --case_prefix=MyFlnr
+docker run -t -i --hostname=docker --user=modeluser -v elmdata:/inputdata/ -v elmoutput:/output/ -v elmwork:/tmp/ yuanfornl/elm-builds:elm_v2-for-ngee_multiarch /bin/bash /tools/OLMT/examples/site_fullrun_docker_transient_oneyear.sh --transient_years=1 --case_prefix=MyFlnr
 ```
 
 <br>
@@ -169,4 +169,4 @@ THEN, it will plot like following:
 <br>
 <br>
 
-### [Return to Home](https://github.com/FASSt-simulation/fasst_simulation_tools/wiki)
+### [Return to Home](https://github.com/ORNLngee/ngeeA_elm_simulation_tools/wiki)
