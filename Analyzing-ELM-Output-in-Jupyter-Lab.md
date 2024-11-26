@@ -4,7 +4,7 @@
 *   In a terminal window run the following code:
 
 ```
-docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output yuanfornl/ngeeA_elm_simulation_tools:elmlab_3.3.2
+docker run -p 8888:8888 -v elmdata:/home/jovyan/inputdata -v elmoutput:/home/jovyan/output yuanfornl/elm_simulation_tools:elmlab_3.3.2
 ```
 The different parts of this code are broken down by color below <br>
 ![Jupyter comms code breakdown](https://user-images.githubusercontent.com/72757494/194899446-8aa66ae6-ecd3-4a99-b629-bd9525395010.png)
